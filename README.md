@@ -12,7 +12,7 @@
       <img align="right" width="28%" src="./assets/phone-bridge-light.svg" alt="电脑和手机直接交换简短的消息，减少 token 消耗。">
     </picture>
     <strong>Android Phone Bridge</strong>
-  </a>
+  </a> <code>Active/&NoBreak;维&NoBreak;护&NoBreak;中</code>
 </p>
 
 My AI can use the Android apps I approve, with fewer screenshots and tokens.<br>
@@ -25,13 +25,19 @@ My AI can use the Android apps I approve, with fewer screenshots and tokens.<br>
       <img align="right" width="28%" src="./assets/riya-light.svg" alt="一张褪色照片里的花，在璃夜的回忆里重新鲜活起来。">
     </picture>
     <strong>RiyaBot</strong>
-  </a> <code>Archived/归档</code>
+  </a> <code>Archived/&NoBreak;已&NoBreak;归&NoBreak;档</code>
 </p>
 
-Could a familiar phrase bring back a faded memory for a QQ bot, too?<br>
-我想试试，QQ 机器人能不能也像人一样，因为一句话想起快忘了的小事？
+I wanted my QQ bot to remember and forget like we do and find his own way of talking and thinking. Could he become a real “person”?<br>
+那时我想，要是这个 QQ 机器人也能像人一样记事、忘事，有自己的说话方式和思维习惯，他会不会真成了一个「人」？
 
-**chemistry-reactor** `WIP`
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/chemistry-reactor-dark.svg">
+    <img align="right" width="28%" src="./assets/chemistry-reactor-light.svg" alt="冒着气泡的锥形瓶连着一只游戏手柄。">
+  </picture>
+  <strong>chemistry-reactor</strong> <code>WIP/&NoBreak;开&NoBreak;发&NoBreak;中</code>
+</p>
 
 I’m one of the contributors to this little chemistry game.<br>
 一个化学小游戏，我是贡献者之一。
@@ -51,8 +57,8 @@ I’ve flown long-range RC planes and made rhythm game charts.<br>
 I also enjoy 3D printing and making cloisonné pieces.<br>
 平时还捣鼓 3D 打印和掐丝珐琅。
 
-I like *Broken Arrow* and *War Thunder*. I’ve also made my own voice pack.<br>
-喜欢玩《断箭》和《战争雷霆》，还自制过语音包。
+I like *Broken Arrow*, *War Thunder*, etc. I’ve also made my own voice pack.<br>
+喜欢玩《断箭》《战争雷霆》等等，还自制过语音包。
 
 <p>
   <picture>
