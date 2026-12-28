@@ -1,0 +1,59 @@
+name: Update contribution chart
+
+on:
+  # 每天新加坡时间 08:23，另可在 Actions 页面手动运行。
+  schedule:
+    - cron: '23 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-chart
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check chart rendering
+        run: python3 -B -m unittest discover -s .github/contributions
+
+      - name: Read GitHub calendar and render both themes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          today=$(TZ=Asia/Singapore date +%F)
+          gh api graphql -f login="$GITHUB_REPOSITORY_OWNER" \
+            -f from="${today:0:4}-01-01T00:00:00Z" -f to="${today}T23:59:59Z" \
+            -f query='query($login: String!, $from: DateTime!, $to: DateTime!) {
+              user(login: $login) {
+                contributionsCollection(from: $from, to: $to) {
+                  contributionCalendar {
+                    totalContributions
+                    weeks { contributionDays { date contributionCount } }
+                  }
+                }
+              }
+            }' --jq '.data.user.contributionsCollection.contributionCalendar' |
+            python3 -B .github/contributions/render.py "$today"
+
+      - name: Publish only changed chart files and their alt text
+        shell: bash
+        run: |
+          git add -- README.md assets/contributions-light.svg assets/contributions-dark.svg
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            echo 'Contribution chart is up to date.'
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m '更新 GitHub 年度贡献图'
+          git push origin HEAD:main
