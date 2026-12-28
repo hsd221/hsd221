@@ -3,3 +3,19 @@
 /light.svg
 /dark.svg
 /preview/
+
+# 第二版的项目面板与统计图，保留在本地
+/assets/about-dark.svg
+/assets/about-light.svg
+/assets/activity-dark.svg
+/assets/activity-light.svg
+/assets/bridge-dark.svg
+/assets/bridge-light.svg
+/assets/contributions-dark.svg
+/assets/contributions-light.svg
+/assets/demo.svg
+/assets/guide.svg
+/assets/projects-dark.svg
+/assets/projects-light.svg
+/assets/release.svg
+/assets/tools.svg
