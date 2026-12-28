@@ -24,24 +24,13 @@ jobs:
       - name: Check chart rendering
         run: python3 -B -m unittest discover -s .github/contributions
 
-      - name: Read GitHub calendar and render both themes
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Read public calendar and render both themes
         shell: bash
         run: |
           today=$(TZ=Asia/Singapore date +%F)
-          gh api graphql -f login="$GITHUB_REPOSITORY_OWNER" \
-            -f from="${today:0:4}-01-01T00:00:00Z" -f to="${today}T23:59:59Z" \
-            -f query='query($login: String!, $from: DateTime!, $to: DateTime!) {
-              user(login: $login) {
-                contributionsCollection(from: $from, to: $to) {
-                  contributionCalendar {
-                    totalContributions
-                    weeks { contributionDays { date contributionCount } }
-                  }
-                }
-              }
-            }' --jq '.data.user.contributionsCollection.contributionCalendar' |
+          # 匿名年度日历与主页访客所见一致，避免令牌权限影响统计。
+          curl --fail --silent --show-error --retry 3 --max-time 30 -H 'Accept-Language: en' \
+            "https://github.com/users/$GITHUB_REPOSITORY_OWNER/contributions?from=${today:0:4}-01-01&to=$today" |
             python3 -B .github/contributions/render.py "$today"
 
       - name: Publish only changed chart files and their alt text

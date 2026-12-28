@@ -8,14 +8,30 @@ import render
 
 
 def calendar(start, counts):
-    days = [{"date": (start + timedelta(days=i)).isoformat(), "contributionCount": n}
-            for i, n in enumerate(counts)]
-    return {"totalContributions": sum(counts), "weeks": [
-        {"contributionDays": days[i:i + 7]} for i in range(0, len(days), 7)
-    ]}
+    return sum(counts), [(start + timedelta(days=i), n) for i, n in enumerate(counts)]
 
 
 class ChartTest(unittest.TestCase):
+    def test_public_calendar_uses_cell_ids_and_skips_future_dates(self):
+        html = """
+        <h2 id="js-contribution-activity-description">1,001
+          contributions in 2026</h2>
+        <td id="c" data-date="2026-01-03"></td>
+        <td data-date="2026-01-01" id="a"></td>
+        <td id="b" data-date="2026-01-02"></td>
+        <td id="d" data-date="2026-01-04"></td>
+        <tool-tip for="a">No contributions on January 1st.</tool-tip>
+        <tool-tip for="b">1 contribution on January 2nd.</tool-tip>
+        <tool-tip for="c">1,000 contributions on January 3rd.</tool-tip>
+        """
+        until = date(2026, 1, 3)
+        expected = calendar(date(2026, 1, 1), [0, 1, 1000])
+        self.assertEqual(render.parse_calendar(html, until), expected)
+        with self.assertRaises(ValueError):
+            render.parse_calendar(html.replace("1,000 contributions", "error"), until)
+        with self.assertRaises(ValueError):
+            render.parse_calendar("<html></html>", until)
+
     def setUp(self):
         folder = TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -68,13 +84,11 @@ class ChartTest(unittest.TestCase):
         for counts in ([1], [1, -1], [1, 2, 3]):
             with self.assertRaises(ValueError):
                 render.update(calendar(start, counts), date(2026, 1, 2), self.root)
-        invalid = calendar(start, [1, 2])
-        invalid["totalContributions"] += 1
+        total, entries = calendar(start, [1, 2])
         with self.assertRaises(ValueError):
-            render.update(invalid, date(2026, 1, 2), self.root)
-        invalid = calendar(start, [1, 2])
-        invalid["weeks"][0]["contributionDays"][1]["date"] = start.isoformat()
+            render.update((total + 1, entries), date(2026, 1, 2), self.root)
+        entries[1] = (start, 2)
         with self.assertRaises(ValueError):
-            render.update(invalid, date(2026, 1, 2), self.root)
+            render.update((total, entries), date(2026, 1, 2), self.root)
         self.assertEqual(self.readme.read_text(encoding="utf-8"), self.original)
         self.assertEqual(list((self.root / "assets").iterdir()), [])

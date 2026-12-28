@@ -1,8 +1,10 @@
-"""从 GitHub contributionCalendar 的 JSON 更新个人主页的年度贡献图。"""
+"""从 GitHub 访客可见的年度日历更新个人主页的贡献图。"""
 
 import json
+import re
 import sys
 from datetime import date, timedelta
+from html.parser import HTMLParser
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -13,19 +15,63 @@ GLYPHS = json.loads((HERE / "saira.json").read_text(encoding="utf-8"))
 IMAGE = 'src="./assets/contributions-light.svg" alt="'
 
 
+class PublicCalendar(HTMLParser):
+    """日历按星期分行，使用单元格 ID 匹配每一天的提示文本。"""
+
+    def __init__(self):
+        super().__init__()
+        self.dates = {}
+        self.labels = {}
+        self.target = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "td" and "data-date" in attrs:
+            key = attrs["id"]
+            if key in self.dates:
+                raise ValueError("日历单元格 ID 重复")
+            self.dates[key] = date.fromisoformat(attrs["data-date"])
+        elif tag == "h2" and attrs.get("id") == "js-contribution-activity-description":
+            self.target = "total"
+        elif tag == "tool-tip":
+            self.target = attrs.get("for")
+
+    def handle_data(self, data):
+        if self.target:
+            self.labels[self.target] = self.labels.get(self.target, "") + data
+
+    def handle_endtag(self, tag):
+        if tag in ("h2", "tool-tip"):
+            self.target = None
+
+    def count(self, key):
+        match = re.match(r"\s*(No|[0-9,]+)\s+contributions?\b", self.labels.get(key, ""))
+        if not match:
+            raise ValueError(f"无法读取 GitHub 日历计数：{key}")
+        value = match.group(1)
+        return 0 if value == "No" else int(value.replace(",", ""))
+
+
+def parse_calendar(html, until):
+    parser = PublicCalendar()
+    parser.feed(html)
+    parser.close()
+    days = [(day, parser.count(key)) for key, day in parser.dates.items()
+            if date(until.year, 1, 1) <= day <= until]
+    return parser.count("total"), sorted(days)
+
+
 def daily_counts(calendar, until):
     """校验整个自然年的当期数据，防止残缺响应覆盖现有图表。"""
+    total, entries = calendar
     expected = date(until.year, 1, 1)
     counts = {}
-    for week in calendar["weeks"]:
-        for day in week["contributionDays"]:
-            current = date.fromisoformat(day["date"])
-            count = day["contributionCount"]
-            if current != expected or type(count) is not int or count < 0:
-                raise ValueError(f"贡献数据异常，预期 {expected}，收到 {current}，计数 {count!r}")
-            counts[current] = count
-            expected += timedelta(days=1)
-    if expected != until + timedelta(days=1) or sum(counts.values()) != calendar["totalContributions"]:
+    for current, count in entries:
+        if current != expected or type(count) is not int or count < 0:
+            raise ValueError(f"贡献数据异常，预期 {expected}，收到 {current}，计数 {count!r}")
+        counts[current] = count
+        expected += timedelta(days=1)
+    if expected != until + timedelta(days=1) or sum(counts.values()) != total:
         raise ValueError(f"截至 {until} 的贡献日期不完整或总数不符")
     return counts
 
@@ -149,4 +195,5 @@ def update(calendar, until, root=ROOT):
 
 
 if __name__ == "__main__":
-    print(update(json.load(sys.stdin), date.fromisoformat(sys.argv[1])))
+    until = date.fromisoformat(sys.argv[1])
+    print(update(parse_calendar(sys.stdin.read(), until), until))
