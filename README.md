@@ -42,6 +42,9 @@ I wanted my QQ bot to remember and forget like we do and find his own way of tal
 I’m one of the contributors to this little chemistry game.<br>
 一个化学小游戏，我是贡献者之一。
 
+I’ve contributed to a few other repos, too.<br>
+也给别的仓库做过一些贡献。
+
 ---
 
 I’ve flown long-range RC planes and made rhythm game charts.<br>
@@ -64,5 +67,12 @@ I like *Broken Arrow*, *War Thunder*, etc. I’ve also made my own voice pack.<b
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/pastimes-dark.svg">
     <img width="100%" src="./assets/pastimes-light.svg" alt="3D 打印机正在打印一朵花，旁边是花卉纹样的掐丝珐琅和戴着通话耳机的坦克。">
+  </picture>
+</p>
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg">
+    <img width="100%" src="./assets/contributions-light.svg" alt="2026-01-01 至 2026-12-28，共 256 次 GitHub 贡献，活跃 52 天。最长连续 7 天，10 月 28 日单日最高 23 次。月度贡献数依次为 0、0、0、1、41、3、25、18、0、53、24、91。">
   </picture>
 </p>
