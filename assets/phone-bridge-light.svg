@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="252" viewBox="0 0 300 126">
+<title>Android Phone Bridge</title><desc>A laptop and a phone exchange brief messages directly, using fewer tokens.</desc>
+<defs><pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0M-1 1L1 -1M4 6L6 4" stroke="#1a1a19" stroke-width="1" opacity=".34"/></pattern></defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 106H279L256 116H26Z" fill="url(#h)"/>
+<g fill="none" stroke="#1a1a19" stroke-width="2.5">
+<path d="M97 42Q168-12 239 42" stroke="#5b5d5c" stroke-width="1.7" stroke-dasharray="4 6"/>
+<path d="M22 93V38q0-6 6-6H110q6 0 6 6v55Z" fill="#fff"/>
+<rect x="28" y="38" width="82" height="49" rx="1.8" fill="#202120" stroke-width="1.6"/>
+<path d="M9 94h120l-8 10H17Z" fill="#e5e5e2"/>
+<path d="M56 94v3h25v-3" stroke-width="1.8"/>
+<path d="M50 60q0-8 9-8h19q9 0 9 8v6q0 8-9 8H59q-9 0-9-8Z" stroke="#f7f7f2" fill="#202120" stroke-width="2.4"/>
+<path d="M62 60v5m13-5v5" stroke="#FFFA00" stroke-width="4"/>
+<path d="M44 61v5m49-5v5M68 51v-5" stroke="#f7f7f2" stroke-width="3"/>
+<path d="M122 49h94m-8-7 8 7-8 7M215 67h-93m8-7-8 7 8 7" stroke-width="2.3"/>
+<g transform="rotate(7 248 60)">
+<rect x="222" y="17" width="52" height="87" rx="8" fill="#e5e5e2"/>
+<rect x="226" y="21" width="44" height="79" rx="5" fill="#fff" stroke-width="1.4"/>
+<path d="M242 25h12M240 96h16" stroke-width="2.4"/>
+<rect x="233" y="33" width="30" height="21" fill="#E4E4E0" stroke-width="1.35"/>
+<path d="M240 43l5 5 10-10" stroke-width="2.8"/>
+<path d="M234 63h5m5 0h17m-27 8h5m5 0h10m-20 8h5m5 0h14" stroke-width="2"/>
+</g>
+<path d="M8 43H2M17 27l-6-6M29 24l-2-7M283 37l9-6m-8 15 11-1m-12 10 6 4" stroke-width="1.7"/>
+</g>
+<path d="M173 31h15l-14 20h13l-31 34 7-22h-14Z" stroke="#fff" stroke-width="7" fill="none"/>
+<path d="M173 31h15l-14 20h13l-31 34 7-22h-14Z" fill="#FFFA00" stroke="#161616" stroke-width="2"/>
+<path d="M140 91v13m-5-5 5 5 5-5" stroke="#1a1a19" fill="none" stroke-width="2.25"/>
+<g transform="translate(150.0 102) scale(0.013 -0.013)" fill="#161616">
+<path transform="translate(0 0)" d="M228 0V545H21V688H618V545H411V0Z"/>
+<path transform="translate(673 0)" d="M381 -8Q288 -8 228 2Q168 12 134 36Q99 60 84 100Q68 140 64 200Q60 261 60 344Q60 427 64 487Q68 547 84 588Q99 628 134 652Q168 676 228 686Q288 696 382 696Q475 696 535 686Q595 676 629 652Q664 628 679 588Q695 547 699 487Q703 427 703 344Q703 261 699 200Q695 140 679 100Q664 60 629 36Q595 12 535 2Q475 -8 381 -8ZM382 130Q422 130 447 132Q472 135 487 145Q501 155 508 178Q515 201 517 241Q518 281 518 344Q518 406 517 446Q515 486 508 509Q501 532 487 543Q472 553 447 556Q422 558 381 558Q342 558 316 556Q291 553 276 543Q262 532 255 509Q248 486 246 446Q245 406 245 344Q245 281 246 241Q248 201 255 178Q262 155 276 145Q291 135 316 132Q342 130 382 130Z"/>
+<path transform="translate(1471 0)" d="M78 0V688H262V417H324L528 688H730L476 362L734 0H524L324 283H262V0Z"/>
+<path transform="translate(2248 0)" d="M78 0V688H603V551H261V414H550V280H261V137H603V0Z"/>
+<path transform="translate(2942 0)" d="M78 0V688H270L517 314H523V688H698V0H526L258 410H253V0Z"/>
+<path transform="translate(3753 0)" d="M354 -8Q310 -8 259 -6Q208 -4 160 0Q112 4 74 8V140Q114 137 155 134Q196 131 233 130Q270 129 297 129Q348 129 375 132Q402 135 415 142Q425 148 428 156Q432 164 433 175Q434 187 434 200Q434 219 431 231Q428 243 421 249Q413 256 396 260Q380 263 353 266L200 283Q155 288 126 303Q97 318 81 343Q65 369 58 406Q52 443 52 491Q52 559 73 600Q94 641 133 662Q171 682 222 689Q273 696 332 696Q375 696 421 694Q467 691 509 687Q551 682 580 676V546Q552 551 514 553Q476 556 436 558Q396 559 361 559Q322 559 297 557Q272 554 259 548Q243 540 240 527Q236 515 236 496Q236 472 240 460Q244 447 259 442Q274 436 307 433L458 416Q488 413 514 406Q539 399 560 385Q581 370 595 343Q603 329 607 310Q612 291 615 267Q618 242 618 211Q618 150 605 110Q591 70 568 46Q544 22 511 11Q478 -1 438 -5Q398 -8 354 -8Z"/></g>
+<path transform="translate(86 16) scale(0.5)" d="M0-12C1-3 2-1 10 0C2 1 1 3 0 12C-1 3-2 1-10 0C-2-1-1-3 0-12Z" stroke="#1a1a19" stroke-width="1.1" fill="#1a1a19"/>
+<path transform="translate(281 86) scale(0.6)" d="M0-12C1-3 2-1 10 0C2 1 1 3 0 12C-1 3-2 1-10 0C-2-1-1-3 0-12Z" stroke="#1a1a19" stroke-width="1.1" fill="#FFFA00"/>
+</g></svg>
