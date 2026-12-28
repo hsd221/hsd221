@@ -42,9 +42,6 @@ I wanted my QQ bot to remember and forget like we do and find his own way of tal
 I’m one of the contributors to this little chemistry game.<br>
 一个化学小游戏，我是贡献者之一。
 
-I’ve contributed to a few other repos, too.<br>
-也给别的仓库做过一些贡献。
-
 ---
 
 I’ve flown long-range RC planes and made rhythm game charts.<br>
@@ -60,8 +57,8 @@ I’ve flown long-range RC planes and made rhythm game charts.<br>
 I also enjoy 3D printing and making cloisonné pieces.<br>
 平时还捣鼓 3D 打印和掐丝珐琅。
 
-I like *Broken Arrow*, *War Thunder*, etc. I’ve also made my own voice pack.<br>
-喜欢玩《断箭》《战争雷霆》等等，还自制过语音包。
+I like *Broken Arrow*, *War Thunder*, etc. I’ve also trained voice models with RVC and GPT-SoVITS.<br>
+喜欢玩《断箭》《战争雷霆》等等，也用 RVC 和 GPT-SoVITS 训练过语音模型。
 
 <p>
   <picture>
