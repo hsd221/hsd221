@@ -70,6 +70,6 @@ I like *Broken Arrow*, *War Thunder*, etc. I’ve also trained voice models with
 <p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg">
-    <img width="100%" src="./assets/contributions-light.svg" alt="2027-01-01 至 2027-01-01，共 0 次 GitHub 贡献，活跃 0 天。最长连续 0 天，暂无单日峰值。月度贡献数依次为 0。">
+    <img width="100%" src="./assets/contributions-light.svg" alt="2027-01-01 至 2027-01-02，共 2 次 GitHub 贡献，活跃 1 天。最长连续 1 天，1 月 1 日单日最高 2 次。月度贡献数依次为 2。">
   </picture>
 </p>
